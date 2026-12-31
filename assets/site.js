@@ -115,12 +115,12 @@ function setUpKdTree(root) {
 
     ctx.fillStyle = colour("--faint");
     for (const p of points) if (!visited.has(p)) dot(p, 3.5);
-    ctx.fillStyle = colour("--ink");
+    ctx.fillStyle = colour("--link");
     for (const p of visited) dot(p, 4.5);
-    ctx.strokeStyle = colour("--ink");
+    ctx.strokeStyle = colour("--link");
     ctx.lineWidth = 1.5;
     for (const { p } of best) { ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-    ctx.fillStyle = colour("--gold");
+    ctx.fillStyle = colour("--sun");
     for (const { p } of best) { dot(p, 7); ctx.stroke(); }
     ctx.fillStyle = colour("--ink");
     ctx.fillRect(q.x - 6, q.y - 6, 12, 12);
@@ -140,7 +140,6 @@ function setUpKdTree(root) {
     draw();
   });
   new ResizeObserver(draw).observe(canvas);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
 }
 
 // Quorum demo: the write rule from KvController, without the network.

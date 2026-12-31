@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://tianyuma2001.github.io/">
 <meta property="og:image" content="https://tianyuma2001.github.io/gameplay-original-art.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
 </head>
@@ -49,14 +49,16 @@
 </main>
 </div>
 
-<section class="wrap work" id="work" aria-label="Other projects">
+<section class="wrap" id="work">
+<h2 class="work-title">Other projects</h2>
+<div class="work">
   <article>
     <figure class="kd">
       <canvas tabindex="0" role="img" aria-label="400 points with the 10 nearest to the cursor highlighted. Move with the pointer or arrow keys."></canvas>
       <figcaption>Move over the points. <span></span> Dark points were checked, pale ones were skipped.</figcaption>
     </figure>
     <div>
-      <h2><a href="/portfolio/spatial-index-lab/">SpatialIndexLab</a></h2>
+      <h3><a href="/portfolio/spatial-index-lab/">SpatialIndexLab</a></h3>
       <p>A KD-tree and hash map written from scratch, behind a command-line query tool. At 100,000 points, finding the 10 nearest is about 89 times faster than scanning everything.</p>
       <p class="with">C++17, CMake</p>
     </div>
@@ -77,15 +79,15 @@
       <figcaption>Click a follower to stop or start it.</figcaption>
     </figure>
     <div>
-      <h2><a href="/portfolio/kvstore/">KV Store</a></h2>
+      <h3><a href="/portfolio/kvstore/">KV Store</a></h3>
       <p>A five-node replicated key-value store. When a write can’t reach enough nodes in time, the API says the outcome is unknown, because a replica may still apply it.</p>
       <p class="with">Java 17, Spring Boot, Docker</p>
     </div>
   </article>
   <article>
-    <figure><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Error in dollars for Ridge and gradient boosting on three validation splits. Gradient boosting is lower on random and unseen-property splits, and higher on the 2019 holdout."><line class="grid" x1="50" x2="530" y1="300" y2="300"/><text class="soft" x="42" y="305" text-anchor="end">$60k</text><line class="grid" x1="50" x2="530" y1="226" y2="226"/><text class="soft" x="42" y="231" text-anchor="end">$70k</text><line class="grid" x1="50" x2="530" y1="151" y2="151"/><text class="soft" x="42" y="156" text-anchor="end">$80k</text><line class="grid" x1="50" x2="530" y1="77" y2="77"/><text class="soft" x="42" y="82" text-anchor="end">$90k</text><polyline points="70,195.2 290,199.0 510,149.1" fill="none" stroke="var(--link)" stroke-width="4"/><circle cx="70" cy="195.2" r="7" fill="var(--link)"/><circle cx="290" cy="199.0" r="7" fill="var(--link)"/><circle cx="510" cy="149.1" r="7" fill="var(--link)"/><text class="strong" x="526" y="154">Ridge</text><text x="526" y="174">$80,313</text><polyline points="70,246.5 290,247.1 510,70.3" fill="none" stroke="var(--gold)" stroke-width="4"/><circle cx="70" cy="246.5" r="7" fill="var(--gold)"/><circle cx="290" cy="247.1" r="7" fill="var(--gold)"/><circle cx="510" cy="70.3" r="7" fill="var(--gold)"/><text class="strong" x="526" y="75">Boosting</text><text x="526" y="95">$90,923</text><text x="70" y="335" text-anchor="middle">Random split</text><text x="290" y="335" text-anchor="middle">Unseen homes</text><text x="510" y="335" text-anchor="middle">Later year</text></svg><figcaption>Average error in dollars. Lower is better.</figcaption></figure>
+    <figure><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Error in dollars for Ridge and gradient boosting on three validation splits. Gradient boosting is lower on random and unseen-property splits, and higher on the 2019 holdout."><line class="grid" x1="50" x2="530" y1="300" y2="300"/><text class="soft" x="42" y="305" text-anchor="end">$60k</text><line class="grid" x1="50" x2="530" y1="226" y2="226"/><text class="soft" x="42" y="231" text-anchor="end">$70k</text><line class="grid" x1="50" x2="530" y1="151" y2="151"/><text class="soft" x="42" y="156" text-anchor="end">$80k</text><line class="grid" x1="50" x2="530" y1="77" y2="77"/><text class="soft" x="42" y="82" text-anchor="end">$90k</text><polyline points="70,195.2 290,199.0 510,149.1" fill="none" stroke="var(--link)" stroke-width="4"/><circle cx="70" cy="195.2" r="7" fill="var(--link)"/><circle cx="290" cy="199.0" r="7" fill="var(--link)"/><circle cx="510" cy="149.1" r="7" fill="var(--link)"/><text class="strong" x="526" y="154">Ridge</text><text x="526" y="174">$80,313</text><polyline points="70,246.5 290,247.1 510,70.3" fill="none" stroke="var(--ochre)" stroke-width="4"/><circle cx="70" cy="246.5" r="7" fill="var(--ochre)"/><circle cx="290" cy="247.1" r="7" fill="var(--ochre)"/><circle cx="510" cy="70.3" r="7" fill="var(--ochre)"/><text class="strong" x="526" y="75">Boosting</text><text x="526" y="95">$90,923</text><text x="70" y="335" text-anchor="middle">Random split</text><text x="290" y="335" text-anchor="middle">Unseen homes</text><text x="510" y="335" text-anchor="middle">Later year</text></svg><figcaption>Average error in dollars. Lower is better.</figcaption></figure>
     <div>
-      <h2><a href="/portfolio/house-price-prediction/">House Price Prediction</a></h2>
+      <h3><a href="/portfolio/house-price-prediction/">House Price Prediction</a></h3>
       <p>Models for Cook County sale prices. Gradient boosting wins on a random split and loses to plain Ridge regression on a later year, so the test you choose decides the model you pick.</p>
       <p class="with">Python, pandas, scikit-learn</p>
     </div>
@@ -93,17 +95,18 @@
   <article>
     <figure><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Fitted Iris tree. Petal length at most 2.45 gives setosa. Otherwise petal width at most 1.75 gives versicolor, and wider gives virginica.">
 <path class="line" d="M250 70 L120 180 M250 70 L410 180 M410 180 L290 290 M410 180 L540 290"/>
-<g fill="var(--tint)" stroke="var(--ink)" stroke-width="2"><rect x="135" y="38" width="230" height="58"/><rect x="295" y="150" width="230" height="58"/></g>
-<g stroke="var(--plum)" stroke-width="2"><rect x="50" y="154" width="140" height="54" fill="var(--floor)"/><rect x="215" y="264" width="150" height="54" fill="var(--edge)"/><rect x="465" y="264" width="150" height="54" fill="var(--wall)"/></g>
+<g fill="var(--paper)" stroke="var(--faint)" stroke-width="2"><rect x="135" y="38" width="230" height="58" rx="10"/><rect x="295" y="150" width="230" height="58" rx="10"/></g>
+<g><rect x="50" y="154" width="140" height="54" rx="10" fill="var(--sky)"/><rect x="215" y="264" width="150" height="54" rx="10" fill="var(--honey)"/><rect x="465" y="264" width="150" height="54" rx="10" fill="#aac0f1"/></g>
 <g text-anchor="middle"><text class="strong" x="250" y="63">Petal length ≤ 2.45?</text><text class="soft" x="250" y="84">90 flowers</text><text class="strong" x="410" y="175">Petal width ≤ 1.75?</text><text class="soft" x="410" y="196">60 flowers</text>
 <text x="160" y="128">yes</text><text x="352" y="128">no</text><text x="325" y="240">yes</text><text x="502" y="240">no</text>
-<g style="--ink:var(--plum)"><text class="strong" x="120" y="177">setosa</text><text x="120" y="197">30</text><text class="strong" x="290" y="287">versicolor</text><text x="290" y="307">32</text><text class="strong" x="540" y="287">virginica</text><text x="540" y="307">28</text></g></g></svg><figcaption>The tree it fits to the Iris training data.</figcaption></figure>
+<g><text class="strong" x="120" y="177">setosa</text><text x="120" y="197">30</text><text class="strong" x="290" y="287">versicolor</text><text x="290" y="307">32</text><text class="strong" x="540" y="287">virginica</text><text x="540" y="307">28</text></g></g></svg><figcaption>The tree it fits to the Iris training data.</figcaption></figure>
     <div>
-      <h2><a href="/portfolio/cartlab/">CARTLab</a></h2>
+      <h3><a href="/portfolio/cartlab/">CARTLab</a></h3>
       <p>Classification trees implemented from scratch in R, with a Shiny app to inspect them. Accuracy lands within 0.1 points of the standard rpart package on all three datasets I tried.</p>
       <p class="with">R, Shiny</p>
     </div>
   </article>
+</div>
 </section>
 
 <footer class="foot">
