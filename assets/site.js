@@ -63,85 +63,6 @@ function setUpReplay(root) {
   play("efficient");
 }
 
-// KD-tree demo: the same build and 10-nearest search as kd_tree.hpp, on 400 sample points.
-function setUpKdTree(root) {
-  const canvas = root.querySelector("canvas");
-  const note = root.querySelector("figcaption span");
-  const ctx = canvas.getContext("2d");
-  const W = 800, H = 500, K = 10;
-  let seed = 7;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const points = Array.from({ length: 400 }, () => ({ x: 12 + random() * (W - 24), y: 12 + random() * (H - 24) }));
-
-  function build(list, axis) {
-    if (!list.length) return null;
-    list.sort((a, b) => (axis ? a.y - b.y : a.x - b.x));
-    const mid = list.length >> 1;
-    const node = { p: list[mid], left: build(list.slice(0, mid), 1 - axis), right: build(list.slice(mid + 1), 1 - axis) };
-    node.box = [node.p.x, node.p.x, node.p.y, node.p.y];
-    for (const c of [node.left, node.right]) {
-      if (!c) continue;
-      node.box = [Math.min(node.box[0], c.box[0]), Math.max(node.box[1], c.box[1]), Math.min(node.box[2], c.box[2]), Math.max(node.box[3], c.box[3])];
-    }
-    return node;
-  }
-  const boxDistance = ([x0, x1, y0, y1], q) => Math.hypot(Math.max(x0 - q.x, 0, q.x - x1), Math.max(y0 - q.y, 0, q.y - y1));
-
-  const tree = build(points.slice(), 0);
-  let q = { x: 300, y: 230 };
-
-  function draw() {
-    const visited = new Set();
-    const best = [];
-    (function search(n) {
-      if (!n || (best.length === K && boxDistance(n.box, q) > best[K - 1].d)) return;
-      visited.add(n.p);
-      best.push({ p: n.p, d: Math.hypot(n.p.x - q.x, n.p.y - q.y) });
-      best.sort((a, b) => a.d - b.d);
-      best.length = Math.min(best.length, K);
-      let [a, b] = [n.left, n.right];
-      if (a && b && boxDistance(a.box, q) > boxDistance(b.box, q)) [a, b] = [b, a];
-      search(a);
-      search(b);
-    })(tree);
-
-    const scale = Math.min(devicePixelRatio || 1, 2) * canvas.clientWidth / W;
-    canvas.width = Math.round(W * scale);
-    canvas.height = Math.round(H * scale);
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
-    const css = getComputedStyle(root);
-    const colour = (name) => css.getPropertyValue(name).trim();
-    const dot = (p, r) => { ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fill(); };
-
-    ctx.fillStyle = colour("--faint");
-    for (const p of points) if (!visited.has(p)) dot(p, 3.5);
-    ctx.fillStyle = colour("--link");
-    for (const p of visited) dot(p, 4.5);
-    ctx.strokeStyle = colour("--link");
-    ctx.lineWidth = 1.5;
-    for (const { p } of best) { ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
-    ctx.fillStyle = colour("--sun");
-    for (const { p } of best) { dot(p, 7); ctx.stroke(); }
-    ctx.fillStyle = colour("--ink");
-    ctx.fillRect(q.x - 6, q.y - 6, 12, 12);
-    note.textContent = `Finding the 10 nearest points here meant checking ${visited.size} of 400.`;
-  }
-
-  canvas.addEventListener("pointermove", (e) => {
-    const r = canvas.getBoundingClientRect();
-    q = { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
-    draw();
-  });
-  canvas.addEventListener("keydown", (e) => {
-    const move = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
-    if (!move) return;
-    e.preventDefault();
-    q = { x: Math.min(W, Math.max(0, q.x + move[0])), y: Math.min(H, Math.max(0, q.y + move[1])) };
-    draw();
-  });
-  new ResizeObserver(draw).observe(canvas);
-}
-
 // Quorum demo: the write rule from KvController, without the network.
 function setUpQuorum(root) {
   const followers = [...root.querySelectorAll("button.node")];
@@ -212,6 +133,5 @@ function setUpDownload(root) {
 }
 
 document.querySelectorAll("[data-replay]").forEach(setUpReplay);
-document.querySelectorAll(".kd").forEach(setUpKdTree);
 document.querySelectorAll(".quorum").forEach(setUpQuorum);
 document.querySelectorAll("[data-download]").forEach(setUpDownload);

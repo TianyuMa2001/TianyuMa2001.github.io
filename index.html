@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tianyu Ma, game systems and software</title>
-<meta name="description" content="Projects by Tianyu Ma: a procedural Unity game, a C++ spatial index, a replicated key-value store, and machine learning work in R and Python.">
+<meta name="description" content="Projects by Tianyu Ma: a procedural Unity game, a replicated key-value store, and house price prediction in Python.">
 <link rel="canonical" href="https://tianyuma2001.github.io/">
 <meta property="og:title" content="Tianyu Ma, game systems and software">
-<meta property="og:description" content="Projects by Tianyu Ma: a procedural Unity game, a C++ spatial index, a replicated key-value store, and machine learning work in R and Python.">
+<meta property="og:description" content="Projects by Tianyu Ma: a procedural Unity game, a replicated key-value store, and house price prediction in Python.">
 <meta property="og:url" content="https://tianyuma2001.github.io/">
 <meta property="og:image" content="https://tianyuma2001.github.io/gameplay-original-art.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,7 +26,7 @@
 </header>
 <main class="wrap hero" data-replay>
   <div>
-    <h1>I build game systems, data structures and backend services.</h1>
+    <h1>I build game systems, backend services and data projects.</h1>
     <p class="intro">This is a level from <a href="/portfolio/projectmg/">ProjectMG</a>, a Unity game I made with three teammates. Pick a navigation mode to replay its run: get the key, then reach the exit.</p>
     <div class="runs" role="group" aria-label="Replay a recorded run">
       <button type="button" data-run="omniscient" aria-pressed="false" style="--n:59"><span>Omniscient</span><span class="bar"></span><span class="n">59</span></button>
@@ -52,17 +52,6 @@
 <section class="wrap" id="work">
 <h2 class="work-title">Other projects</h2>
 <div class="work">
-  <article>
-    <figure class="kd">
-      <canvas tabindex="0" role="img" aria-label="400 points with the 10 nearest to the cursor highlighted. Move with the pointer or arrow keys."></canvas>
-      <figcaption>Move over the points. <span></span> Dark points were checked, pale ones were skipped.</figcaption>
-    </figure>
-    <div>
-      <h3><a href="/portfolio/spatial-index-lab/">SpatialIndexLab</a></h3>
-      <p>A KD-tree and hash map written from scratch, behind a command-line query tool. At 100,000 points, finding the 10 nearest is about 89 times faster than scanning everything.</p>
-      <p class="with">C++17, CMake</p>
-    </div>
-  </article>
   <article>
     <figure>
       <div class="quorum">
@@ -90,20 +79,6 @@
       <h3><a href="/portfolio/house-price-prediction/">House Price Prediction</a></h3>
       <p>Models for Cook County sale prices. Gradient boosting wins on a random split and loses to plain Ridge regression on a later year, so the test you choose decides the model you pick.</p>
       <p class="with">Python, pandas, scikit-learn</p>
-    </div>
-  </article>
-  <article>
-    <figure><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Fitted Iris tree. Petal length at most 2.45 gives setosa. Otherwise petal width at most 1.75 gives versicolor, and wider gives virginica.">
-<path class="line" d="M250 70 L120 180 M250 70 L410 180 M410 180 L290 290 M410 180 L540 290"/>
-<g fill="var(--paper)" stroke="var(--faint)" stroke-width="2"><rect x="135" y="38" width="230" height="58" rx="10"/><rect x="295" y="150" width="230" height="58" rx="10"/></g>
-<g><rect x="50" y="154" width="140" height="54" rx="10" fill="var(--sky)"/><rect x="215" y="264" width="150" height="54" rx="10" fill="var(--honey)"/><rect x="465" y="264" width="150" height="54" rx="10" fill="#aac0f1"/></g>
-<g text-anchor="middle"><text class="strong" x="250" y="63">Petal length ≤ 2.45?</text><text class="soft" x="250" y="84">90 flowers</text><text class="strong" x="410" y="175">Petal width ≤ 1.75?</text><text class="soft" x="410" y="196">60 flowers</text>
-<text x="160" y="128">yes</text><text x="352" y="128">no</text><text x="325" y="240">yes</text><text x="502" y="240">no</text>
-<g><text class="strong" x="120" y="177">setosa</text><text x="120" y="197">30</text><text class="strong" x="290" y="287">versicolor</text><text x="290" y="307">32</text><text class="strong" x="540" y="287">virginica</text><text x="540" y="307">28</text></g></g></svg><figcaption>The tree it fits to the Iris training data.</figcaption></figure>
-    <div>
-      <h3><a href="/portfolio/cartlab/">CARTLab</a></h3>
-      <p>Classification trees implemented from scratch in R, with a Shiny app to inspect them. Accuracy lands within 0.1 points of the standard rpart package on all three datasets I tried.</p>
-      <p class="with">R, Shiny</p>
     </div>
   </article>
 </div>

@@ -5,7 +5,7 @@ Source for https://tianyuma2001.github.io/. Plain HTML, CSS and JavaScript with 
 - `index.html`: home page
 - `portfolio/<project>/index.html`: one page per project
 - `assets/site.css`: all styles. Colours are variables at the top
-- `assets/site.js`: route replay, KD-tree demo, quorum demo, Windows download
+- `assets/site.js`: route replay, quorum demo, Windows download
 - `*.json`, `*.csv`, `*.md` in the root: recorded results and notes linked from the project pages
 
 Preview locally with `python -m http.server`, then open http://localhost:8000.
