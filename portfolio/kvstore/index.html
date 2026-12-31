@@ -55,9 +55,26 @@
       <figcaption>Click a follower to stop or start it. A simplified model of the write rule, not a live cluster.</figcaption>
     </figure>
     <h2>How a write works</h2>
-    <p>One leader takes every write. It gives the value a version number, stores it, and sends it to four followers in parallel. Once enough nodes confirm, the client gets a 201. By default that is three of five, and the same for reads.</p>
+    <p>One leader takes every write. It gives the value a version number, writes it to a log on disk, and sends it to four followers in parallel. Each follower does the same before it confirms. Once enough nodes confirm, the client gets a 201. By default that is three of five, and the same for reads.</p>
     <p>Followers never replace a newer version with an older one. A read asks several nodes and returns the highest version it receives.</p>
     <p class="links"><a href="https://github.com/TianyuMa2001/KV-Store/blob/main/node/src/main/java/com/kv/node/KvController.java">Read and write code</a></p>
+  </section>
+  <section>
+    <h2>A confirmed write that disappeared</h2>
+    <p>Restarting the leader exposed a bug that the tests had missed. This is what happened on three nodes, with two confirmations needed for each read and write:</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Step</th><th>Leader</th><th>Followers</th><th>Client sees</th></tr></thead>
+      <tbody>
+        <tr><th>Write three values</th><td>old3, version 3</td><td>old3, version 3</td><td>201</td></tr>
+        <tr><th>Restart the leader</th><td>empty</td><td>old3, version 3</td><td></td></tr>
+        <tr><th>Write NEW</th><td>NEW, version 1</td><td>old3, version 3</td><td>201</td></tr>
+        <tr><th>Read</th><td>NEW, version 1</td><td>old3, version 3</td><td>old3</td></tr>
+      </tbody>
+    </table></div>
+    <p>The leader had forgotten its versions and started again from 1. The followers ignored the older version but still confirmed it. The client was told that NEW was safe, and it was gone.</p>
+    <p>The fix has two parts. A follower now confirms only what it actually holds, and every node saves a write to disk before confirming it. After a restart, a node reads its log back and carries on from the right version.</p>
+    <p>Comparing version numbers wasn’t enough. A leader that has lost its disk hands out numbers its followers already use, so the leader compares the values too.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/KV-Store/blob/main/node/src/main/java/com/kv/node/Journal.java">Log and recovery code</a> <a href="https://github.com/TianyuMa2001/KV-Store/blob/main/node/src/test/java/com/kv/node/KvCrashRecoveryTests.java">Crash test</a> <a href="https://github.com/TianyuMa2001/KV-Store/actions">CI runs</a></p>
   </section>
   <section>
     <h2>A timeout doesn’t mean it failed</h2>
@@ -67,12 +84,13 @@
   <section>
     <h2>A result I took back</h2>
     <p>I once reported a 46.2% performance gain over my earlier version. Then I found that the test script stopped the Java launcher without confirming that the server behind it was gone, so I withdrew the number. The benchmark now checks that the port is actually unreachable.</p>
-    <p>With that fixed, I required all five nodes to confirm and stopped one. All 186 writes across three runs returned 503, as they should. Ten Java tests cover concurrency, ordering, slow nodes and partial writes.</p>
+    <p>With that fixed, I required all five nodes to confirm and stopped one. All 186 writes across three runs returned 503, as they should. Today 24 Java tests cover concurrency, ordering, slow nodes, partial writes and recovery. CI also kills the leader of a five-node Docker cluster and checks that its data is still there.</p>
     <p class="links"><a href="https://github.com/TianyuMa2001/KV-Store/blob/main/node/src/test/java/com/kv/node/KvReplicationTests.java">Replication tests</a> <a href="/kv-quorum-results.csv">Results (CSV)</a> <a href="/kv-quorum-validation.json">Validation record</a> <a href="https://github.com/TianyuMa2001/KV-Store/blob/main/benchmark.py">Benchmark script</a></p>
   </section>
   <section>
     <h2>Limits</h2>
-    <p>This is a learning project. Data lives in memory and is lost on restart. There is no leader election, no log on disk and no consensus protocol, so it doesn’t guarantee linearizability when the network splits.</p>
+    <p>This is a learning project. There is no leader election and no consensus protocol, so writes stop while the leader is down, and it doesn’t guarantee linearizability when the network splits.</p>
+    <p>The log is on in the Docker setup and optional elsewhere. It is never compacted, so it keeps growing. The tests kill processes, not machines, so I haven’t tested a power cut.</p>
     <p class="links"><a href="https://github.com/TianyuMa2001/KV-Store/blob/main/IMPROVEMENT_REPORT.md">Implementation report</a></p>
   </section>
   <p class="next">Next project: <a href="/portfolio/house-price-prediction/">House Price Prediction</a></p>
