@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>House Price Prediction | Tianyu Ma</title>
-<meta name="description" content="Cook County housing price models, tested on unseen homes and on a later year.">
+<title>Housing Data Pipeline | Tianyu Ma</title>
+<meta name="description" content="A pipeline that keeps Cook County home sales up to date, checks them and serves them over an API, plus a comparison of price models.">
 <link rel="canonical" href="https://tianyuma2001.github.io/portfolio/house-price-prediction/">
-<meta property="og:title" content="House Price Prediction | Tianyu Ma">
-<meta property="og:description" content="Cook County housing price models, tested on unseen homes and on a later year.">
+<meta property="og:title" content="Housing Data Pipeline | Tianyu Ma">
+<meta property="og:description" content="A pipeline that keeps Cook County home sales up to date, checks them and serves them over an API, plus a comparison of price models.">
 <meta property="og:url" content="https://tianyuma2001.github.io/portfolio/house-price-prediction/">
 <meta property="og:image" content="https://tianyuma2001.github.io/gameplay-original-art.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,12 +26,12 @@
 </header>
 <div class="wrap lead">
   <div>
-    <h1>House Price Prediction</h1>
-    <p>Predicting Cook County sale prices, and checking whether the model still works on homes and years it hasn’t seen.</p>
+    <h1>Housing Data Pipeline</h1>
+    <p>Keeps a database of Cook County home sales in step with the county’s open data, checks it, and serves it over an API. An earlier part of the project compares price models.</p>
   </div>
   <dl class="facts">
-    <dt>Focus</dt><dd>Modelling and evaluation</dd>
-    <dt>Built with</dt><dd>Python, pandas, scikit-learn</dd>
+    <dt>Focus</dt><dd>Data engineering, modelling</dd>
+    <dt>Built with</dt><dd>Python, SQL, DuckDB, FastAPI, GitHub Actions, scikit-learn</dd>
     <dt>Source</dt><dd><a href="https://github.com/TianyuMa2001/house-price-prediction">GitHub</a></dd>
     <dt>Run it</dt><dd><a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/README.md">Setup</a></dd>
   </dl>
@@ -40,6 +40,37 @@
 
 <main class="wrap case">
 <section>
+    <figure style="max-width:44rem"><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="County data goes into raw tables, then a star schema, then checks. Data that passes becomes a snapshot that the query API reads. Data that fails stops there, and the old snapshot stays."><rect x="8" y="30" width="190" height="92" rx="12" fill="var(--paper, #fff)" stroke="var(--link)" stroke-width="2.5"/><text class="strong" x="103" y="71" text-anchor="middle">County data</text><text class="soft" x="103" y="98" text-anchor="middle">sales, homes</text><rect x="235" y="30" width="190" height="92" rx="12" fill="var(--paper, #fff)" stroke="var(--link)" stroke-width="2.5"/><text class="strong" x="330" y="71" text-anchor="middle">Raw tables</text><text class="soft" x="330" y="98" text-anchor="middle">changed rows</text><rect x="462" y="30" width="190" height="92" rx="12" fill="var(--paper, #fff)" stroke="var(--link)" stroke-width="2.5"/><text class="strong" x="557" y="71" text-anchor="middle">Star schema</text><text class="soft" x="557" y="98" text-anchor="middle">SQL</text><rect x="462" y="190" width="190" height="92" rx="12" fill="var(--paper, #fff)" stroke="var(--ochre)" stroke-width="2.5"/><text class="strong" x="557" y="231" text-anchor="middle">Checks</text><text class="soft" x="557" y="258" text-anchor="middle">stop bad data</text><rect x="235" y="190" width="190" height="92" rx="12" fill="var(--paper, #fff)" stroke="var(--link)" stroke-width="2.5"/><text class="strong" x="330" y="231" text-anchor="middle">Snapshot</text><text class="soft" x="330" y="258" text-anchor="middle">Parquet</text><rect x="8" y="190" width="190" height="92" rx="12" fill="var(--paper, #fff)" stroke="var(--link)" stroke-width="2.5"/><text class="strong" x="103" y="231" text-anchor="middle">Query API</text><text class="soft" x="103" y="258" text-anchor="middle">FastAPI</text><line x1="198" y1="76" x2="233" y2="76" stroke="var(--ink)" stroke-width="2"/><polyline points="223,69 233,76 223,83" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="425" y1="76" x2="460" y2="76" stroke="var(--ink)" stroke-width="2"/><polyline points="450,69 460,76 450,83" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="557" y1="122" x2="557" y2="188" stroke="var(--ink)" stroke-width="2"/><polyline points="550,178 557,188 564,178" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="462" y1="236" x2="427" y2="236" stroke="var(--ink)" stroke-width="2"/><polyline points="437,229 427,236 437,243" fill="none" stroke="var(--ink)" stroke-width="2"/><line x1="235" y1="236" x2="200" y2="236" stroke="var(--ink)" stroke-width="2"/><polyline points="210,229 200,236 210,243" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="652" y="322" text-anchor="end">If a check fails, the old snapshot stays.</text></svg></figure>
+    <h2>Only what changed</h2>
+    <p>The county publishes every property sale and the details of every home. It also goes back and edits old sales, so asking for recent sale dates would miss those edits. The pipeline asks for rows by the time they were changed instead.</p>
+    <p>Deleted rows can’t be asked for. After each run it counts the rows for every township and year, compares them with the county, and reloads any part that differs.</p>
+    <div class="scroll"><table>
+      <caption>All eight Chicago townships, 2024 to 2026, on my own computer.</caption>
+      <thead><tr><th>Run</th><th class="num">Rows downloaded</th><th class="num">Time</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First</th><td class="num">1,432,265</td><td class="num">9 min 28 s</td></tr>
+        <tr><th scope="row">Second, nothing changed</th><td class="num">0</td><td class="num">1 min 16 s</td></tr>
+      </tbody></table></div>
+    <p>Two of those townships refresh on GitHub Actions twice a week. The sales data includes buyer and seller names, which the pipeline never requests.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/sales_pipeline/source.py">Download code</a> <a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/sales_pipeline/run.py">Sync logic</a> <a href="https://github.com/TianyuMa2001/house-price-prediction/actions/workflows/refresh.yml">Scheduled runs</a></p>
+  </section>
+  <section>
+    <h2>A row that could vanish</h2>
+    <p>My first version downloaded changed rows page by page, using row numbers. A review found the flaw: if the county edited a row from page one while I was reading, that row moved to the end of the list. Everything after it moved up one place, and one edit fell between two pages.</p>
+    <p>Nothing looked wrong. The row counts still matched, and the next run believed that edit had already arrived. Now each page continues from the last row of the page before, and a test repeats that exact sequence.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/tests/test_sales_pipeline.py">Tests</a></p>
+  </section>
+  <section>
+    <h2>Bad data stops before the API</h2>
+    <p>SQL turns the raw rows into a table of sales and a table of homes. Each sale uses the home details known by its own year, never later ones. Quitclaim deeds, bulk sales and similar stay in the data with a reason, and are left out of the monthly prices.</p>
+    <p>Then the checks run. A missing date, an impossible price or a sudden loss of sales stops the run, and the API keeps serving the last good snapshot. The 63 pipeline tests use a stand-in for the county’s API and check what comes out of mine.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/sales_pipeline/models.sql">SQL models</a> <a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/sales_pipeline/checks.py">Checks</a> <a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/sales_pipeline/api.py">API</a></p>
+  </section>
+  <section>
+    <h2>The price models came first</h2>
+    <p>This part began as a course project on an older Cook County dataset. It doesn’t use the pipeline’s data yet.</p>
+  </section>
+  <section>
     <figure style="max-width:44rem"><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Error in dollars for Ridge and gradient boosting on three validation splits. Gradient boosting is lower on random and unseen-property splits, and higher on the 2019 holdout."><line class="grid" x1="50" x2="530" y1="300" y2="300"/><text class="soft" x="42" y="305" text-anchor="end">$60k</text><line class="grid" x1="50" x2="530" y1="226" y2="226"/><text class="soft" x="42" y="231" text-anchor="end">$70k</text><line class="grid" x1="50" x2="530" y1="151" y2="151"/><text class="soft" x="42" y="156" text-anchor="end">$80k</text><line class="grid" x1="50" x2="530" y1="77" y2="77"/><text class="soft" x="42" y="82" text-anchor="end">$90k</text><polyline points="70,195.2 290,199.0 510,149.1" fill="none" stroke="var(--link)" stroke-width="4"/><circle cx="70" cy="195.2" r="7" fill="var(--link)"/><circle cx="290" cy="199.0" r="7" fill="var(--link)"/><circle cx="510" cy="149.1" r="7" fill="var(--link)"/><text class="strong" x="526" y="154">Ridge</text><text x="526" y="174">$80,313</text><polyline points="70,246.5 290,247.1 510,70.3" fill="none" stroke="var(--ochre)" stroke-width="4"/><circle cx="70" cy="246.5" r="7" fill="var(--ochre)"/><circle cx="290" cy="247.1" r="7" fill="var(--ochre)"/><circle cx="510" cy="70.3" r="7" fill="var(--ochre)"/><text class="strong" x="526" y="75">Boosting</text><text x="526" y="95">$90,923</text><text x="70" y="335" text-anchor="middle">Random split</text><text x="290" y="335" text-anchor="middle">Unseen homes</text><text x="510" y="335" text-anchor="middle">Later year</text></svg><figcaption>Average error in dollars (RMSE). Lower is better. The axis starts at $60,000.</figcaption></figure>
     <h2>The best model depends on the test</h2>
     <p>I compared Ridge regression and gradient boosting against a baseline that always guesses the median. A random split can put the same home in both training and test data, so I added two harder tests: homes the model has never seen, and sales from 2019 with any repeat homes removed.</p>
@@ -61,8 +92,8 @@
     <p class="links"><a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/IMPROVEMENT_REPORT.md">Evaluation report</a></p>
   </section>
   <section>
-    <h2>Under the hood</h2>
-    <p>The model predicts the log of the price, and errors are measured after converting back to dollars. Sales under $500 are dropped, and preprocessing is fitted on training data only. Six automated tests cover split isolation, unseen categories, saved models and other pipeline rules.</p>
+    <h2>Inside the models</h2>
+    <p>The model predicts the log of the price, and errors are measured after converting back to dollars. Sales under $500 are dropped, and preprocessing is fitted on training data only. Six more tests cover split isolation, unseen categories, saved models and other pipeline rules.</p>
     <p>The course dataset isn’t included in the repository, so you need your own copy to rerun it.</p>
     <p class="links"><a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/proj.py">Feature and model code</a> <a href="https://github.com/TianyuMa2001/house-price-prediction/blob/main/test_pipeline.py">Tests</a></p>
   </section>
