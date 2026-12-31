@@ -1,5 +1,13 @@
-# Tianyu Ma — Selected Work
+# tianyuma2001.github.io
 
-Personal website: https://tianyuma2001.github.io/
+Source for https://tianyuma2001.github.io/. Plain HTML, CSS and JavaScript with no build step: edit a file, push to `main`, and GitHub Pages serves it.
 
-Project pages: `/portfolio/kvstore/`, `/portfolio/spatial-index-lab/`, `/portfolio/house-price-prediction/`, `/portfolio/cartlab/` and `/portfolio/projectmg/`. Large ProjectMG review downloads remain in the original projectmg-portfolio repository. Artwork ownership and existing third-party notices are unchanged.
+- `index.html`: home page
+- `portfolio/<project>/index.html`: one page per project
+- `assets/site.css`: all styles. Colours are variables at the top, with a dark set below them
+- `assets/site.js`: route replay, KD-tree demo, quorum demo, Windows download
+- `*.json`, `*.csv`, `*.md` in the root: recorded results and notes linked from the project pages
+
+Preview locally with `python -m http.server`, then open http://localhost:8000.
+
+ProjectMG downloads are hosted in the [projectmg-portfolio](https://github.com/TianyuMa2001/projectmg-portfolio) repository. Game artwork © 2026 SaltyfishAlpha, see `THIRD-PARTY-NOTICES.md`. The typeface is Schibsted Grotesk, under the SIL Open Font License.

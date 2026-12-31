@@ -1,13 +1,90 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SpatialIndexLab | Tianyu Ma</title><meta name="description" content="A C++17 spatial index and query tool with custom hash map and KD-tree implementations.">
-<link rel="stylesheet" href="/_next/static/css/index.DJMZrzIJ.css"><link rel="icon" href="/favicon.svg">
-</head><body><main class="compact project-detail-page">
-<header><a class="identity" href="/">Tianyu Ma<span>Software Development · Data Systems · Machine Learning</span></a><nav aria-label="Projects"><a href="/">All projects</a><a href="/portfolio/cartlab/">CARTLab</a><a href="https://github.com/TianyuMa2001/spatial-index-lab">GitHub ↗</a></nav></header>
-<section class="compact-hero"><p class="eyebrow">C++ / DATA STRUCTURES / SPATIAL QUERY / PERSONAL PROJECT</p><h1>SpatialIndexLab</h1><p class="intro">A transactional point-data snapshot that combines a custom hash map with a bounding-box-pruned KD-tree.</p><p class="project-role"><strong>My role</strong> · Data structures · Query algorithms · Correctness and performance experiments</p><div class="links"><a class="primary" href="https://github.com/TianyuMa2001/spatial-index-lab">View source ↗</a><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/README.md">Build and query ↗</a></div></section>
-<section class="case"><aside><span class="number">01</span><p>One user task connects the containers.</p></aside><article><h2>Load once, answer several kinds of query</h2><p>The command-line tool imports finite Cartesian points with schema <code>id,x,y</code>, then serves ID lookup, closed rectangle search, radius search and deterministic k-nearest-neighbor queries without rebuilding between commands.</p><p>A chained hash map provides the ID directory. A median-built two-dimensional KD-tree caches each subtree bounding box for pruning. Different IDs may share coordinates; distance ties are ordered by ID. A new CSV is parsed and indexed completely before it replaces the current snapshot.</p><div class="system-flow" aria-label="Snapshot construction"><div><strong>CSV validation</strong><span>Unique IDs · finite coordinates · line-aware errors</span></div><b aria-hidden="true">→</b><div><strong>Transactional build</strong><span>Temporary hash directory + KD-tree</span></div><b aria-hidden="true">→</b><div><strong>Read-only query</strong><span>ID · range · radius · kNN</span></div></div><div class="metrics"><div><strong>C++17</strong><span>CMake build and CLI</span></div><div><strong>25,935</strong><span>Recorded assertions</span></div><div><strong>135 / 135</strong><span>Correct benchmark rows</span></div></div></article></section>
-<section class="case"><aside><span class="number">02</span><p>Ownership and invalidation are part of the API.</p></aside><article><h2>Correctness before speed</h2><p>The new KD-tree uses <code>unique_ptr</code> for child ownership and copy-and-swap for assignment. The hash map documents that every mutation invalidates iterators and detects stale use with an epoch. Library operations return values or exceptions instead of printing or terminating the process.</p><p>A diagnostic against the original course implementation reproduced three failures: self-assignment lost lookup state, deleting a single root left a non-empty iterator, and bulk construction counted a duplicate full key. Regression tests cover those cases plus empty data, malformed CSV, duplicate IDs, equal distances and transactional reload failure.</p><div class="evidence"><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/include/spatial/kd_tree.hpp">KD-tree core ↗</a><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/include/spatial/hash_map.hpp">Hash map core ↗</a><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/tests/test.cpp">Differential tests ↗</a></div></article></section>
-<section class="case"><aside><span class="number">03</span><p>Uniform, clustered and collinear points.</p></aside><article><h2>Measure where pruning works</h2><p>The benchmark covers 1K, 10K and 100K points across three generated distributions and three seeds. Spatial results are checked against independent scans; hash operations are compared with <code>std::unordered_map</code>. Both kNN paths use a bounded heap, and output materialization and stable ordering remain inside the timed work.</p><div class="table-scroll"><table class="results-table"><caption>Median scan / index ratio at 100,000 points across nine distribution-run combinations</caption><thead><tr><th>Query</th><th>Ratio</th><th>Interpretation</th></tr></thead><tbody><tr><th>10-nearest neighbors</th><td>89.49×</td><td>Strong pruning for selective neighbor search</td></tr><tr><th>Small rectangle</th><td>8.12×</td><td>Bounding boxes reject most subtrees</td></tr><tr><th>Radius</th><td>4.35×</td><td>Moderate benefit at radius 8</td></tr><tr><th>All-covering rectangle</th><td>0.98×</td><td>No pruning benefit; index is slightly slower</td></tr></tbody></table></div><p class="release-status">Ratios describe this recorded machine, compiler, data generator and workload. Collinear 10-NN is materially weaker than uniform data, and the project makes no claim that a KD-tree wins every query.</p></article></section>
-<section class="case"><aside><span class="number">04</span><p>The first release is deliberately narrow.</p></aside><article><h2>What the project does—and does not—claim</h2><p>Build instructions, fixed seeds, raw result rows, environment metadata, old-code diagnostics and a CI workflow are included in the repository. The application treats points as two-dimensional Cartesian coordinates; it is not a geographic distance engine.</p><p>The product snapshot is read-only. Container insert and erase rebuild the KD-tree transactionally and are not presented as fast online updates. The local MinGW environment lacked ASan and UBSan runtime libraries, so the validation report does not claim sanitizer coverage or prove absence of memory errors.</p><div class="links"><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/docs/VALIDATION_REPORT.md">Validation report ↗</a><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/benchmarks/results/matrix.csv">Raw benchmark matrix ↗</a></div></article></section>
-<footer><p>Tianyu Ma · C++ · Data Structures · Query Systems</p><a href="/">← All projects</a></footer>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpatialIndexLab | Tianyu Ma</title>
+<meta name="description" content="A C++17 spatial index and query tool with a hash map and KD-tree written from scratch.">
+<link rel="canonical" href="https://tianyuma2001.github.io/portfolio/spatial-index-lab/">
+<meta property="og:title" content="SpatialIndexLab | Tianyu Ma">
+<meta property="og:description" content="A C++17 spatial index and query tool with a hash map and KD-tree written from scratch.">
+<meta property="og:url" content="https://tianyuma2001.github.io/portfolio/spatial-index-lab/">
+<meta property="og:image" content="https://tianyuma2001.github.io/gameplay-original-art.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="field">
+<header class="wrap top">
+  <a class="name" href="/">Tianyu Ma</a>
+  <nav aria-label="Main">
+    <a href="/#work">Projects</a>
+    <a href="https://github.com/TianyuMa2001">GitHub</a>
+  </nav>
+</header>
+<div class="wrap lead">
+  <div>
+    <h1>SpatialIndexLab</h1>
+    <p>A command-line tool that loads a set of 2D points once, then answers ID, rectangle, radius and nearest-neighbour queries.</p>
+  </div>
+  <dl class="facts">
+    <dt>Project</dt><dd>Personal</dd>
+    <dt>Built with</dt><dd>C++17, CMake</dd>
+    <dt>Source</dt><dd><a href="https://github.com/TianyuMa2001/spatial-index-lab">GitHub</a></dd>
+    <dt>Run it</dt><dd><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/README.md">Build and query</a></dd>
+  </dl>
+</div>
+</div>
+
+<main class="wrap case">
+<section>
+    <figure class="kd">
+      <canvas tabindex="0" role="img" aria-label="400 points with the 10 nearest to the cursor highlighted. Move with the pointer or arrow keys."></canvas>
+      <figcaption>Move over the points. <span></span> Dark points were checked, pale ones were skipped. This is a JavaScript version of the search, running on 400 random points.</figcaption>
+    </figure>
+    <h2>How it works</h2>
+    <p>A hash map finds points by ID. A KD-tree handles everything spatial. Each branch stores the box around its points, so a query can skip a whole branch when its box is too far away.</p>
+    <p>A new CSV file is parsed and indexed completely before it replaces the current data. If a row is malformed or an ID repeats, the old data stays in place.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/include/spatial/kd_tree.hpp">KD-tree</a> <a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/include/spatial/hash_map.hpp">Hash map</a></p>
+  </section>
+  <section>
+    <h2>Fixing my course version</h2>
+    <p>This started as a rewrite of a course assignment. Testing the original turned up three bugs: assigning the tree to itself lost data, deleting the only node left a dangling iterator, and bulk loading counted duplicates.</p>
+    <p>The new tree owns its nodes through <code>unique_ptr</code>, and the hash map detects iterators that are used after a change. The tests compare results against brute-force scans and make 25,935 assertions, including those three bugs.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/tests/test.cpp">Tests</a> <a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/docs/VALIDATION_REPORT.md">Validation report</a></p>
+  </section>
+  <section>
+    <h2>When the index pays off</h2>
+    <p>The benchmark covers uniform, clustered and collinear points at three sizes. The more a query can skip, the more the tree helps. If the query covers everything, the tree is slightly slower than a scan.</p>
+    <div class="scroll"><table>
+      <caption>Speed compared with a full scan at 100,000 points, median of nine runs</caption>
+      <thead><tr><th>Query</th><th class="num">Speedup</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">10 nearest neighbours</th><td class="num best">89.49×</td></tr>
+        <tr><th scope="row">Small rectangle</th><td class="num">8.12×</td></tr>
+        <tr><th scope="row">Radius</th><td class="num">4.35×</td></tr>
+        <tr><th scope="row">Rectangle covering everything</th><td class="num">0.98×</td></tr>
+      </tbody></table></div>
+    <p>Nearest-neighbour search is much less effective on collinear points than on uniform ones. These numbers come from one machine and compiler.</p>
+    <p class="links"><a href="https://github.com/TianyuMa2001/spatial-index-lab/blob/main/benchmarks/results/matrix.csv">All benchmark rows (CSV)</a></p>
+  </section>
+  <section>
+    <h2>Limits</h2>
+    <p>Points are flat x and y coordinates, not latitude and longitude. The tool is read-only: adding or removing a point rebuilds the tree. I haven’t run it under AddressSanitizer, because my local toolchain didn’t include it.</p>
+  </section>
+  <p class="next">Next project: <a href="/portfolio/kvstore/">KV Store</a></p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Tianyu Ma</span>
+    <!-- Add an email address and résumé here:
+    <a href="mailto:you@example.com">you@example.com</a>
+    <a href="/resume.pdf">Résumé (PDF)</a> -->
+    <a href="https://github.com/TianyuMa2001">github.com/TianyuMa2001</a>
+  </div>
+</footer>
+</body>
+</html>

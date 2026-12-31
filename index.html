@@ -1,16 +1,119 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tianyu Ma | Selected Work</title><meta name="description" content="Selected projects in software systems, data structures, gameplay and machine learning by Tianyu Ma.">
-<link rel="preload" href="/gameplay-original-art.png" as="image"><link rel="preload" href="/house-model-comparison.png" as="image"><link rel="stylesheet" href="/_next/static/css/index.DJMZrzIJ.css"><link rel="icon" href="/favicon.svg">
-<style>.metric-preview{background:#111f30;display:grid;align-content:center;gap:14px;padding:32px}.metric-preview div{border-left:2px solid #43dbc7;padding:10px 16px}.metric-preview strong,.metric-preview span{display:block}.metric-preview strong{font-size:24px}.metric-preview span{color:#aabbd0;font-size:12px}.index-preview{background:#111f30;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:13px}.index-preview div{border:1px solid #365266;border-radius:5px;padding:14px}.index-preview b{color:#43dbc7}.index-preview small{color:#aabbd0}</style>
-</head><body><main class="compact">
-<header><a class="identity" href="/">Tianyu Ma<span>Gameplay · Software Systems · Data</span></a><nav><a href="#work">Selected work</a><a href="https://github.com/TianyuMa2001">GitHub ↗</a></nav></header>
-<section class="compact-hero"><p class="eyebrow">SELECTED WORK</p><h1>Systems, decisions,<br>and evidence.</h1><p class="intro">I build gameplay prototypes, software systems and data tools. Each project pairs an implementation with reproducible checks and an explicit account of where it stops working.</p></section>
-<section id="work" class="project-list" aria-label="Selected projects">
-<article class="project-card"><div class="project-card-copy"><p class="eyebrow">01 / GAMEPLAY &amp; TECHNICAL DESIGN</p><h2><a href="/portfolio/projectmg/">ProjectMG</a></h2><p>Key-driven exploration, discovery-aware navigation and risk-aware paths in a procedural Unity game.</p><p class="project-tags">Unity · C# · Team course project</p><p class="project-detail">Gameplay mechanisms, navigation boundaries and a playable review build.</p><a class="project-open" href="/portfolio/projectmg/">Explore project →</a></div><a class="project-preview" href="/portfolio/projectmg/" aria-label="Open ProjectMG"><img src="/gameplay-original-art.png" alt="Actual ProjectMG gameplay camera with original artwork"></a></article>
-<article class="project-card"><div class="project-card-copy"><p class="eyebrow">02 / C++ &amp; DATA STRUCTURES</p><h2><a href="/portfolio/spatial-index-lab/">SpatialIndexLab</a></h2><p>A transactional point-data snapshot combining a custom chained hash map with a bounding-box-pruned KD-tree.</p><p class="project-tags">C++17 · CMake · KD-tree · Personal project</p><p class="project-detail">ID, rectangle, radius and deterministic kNN queries verified against independent oracles.</p><a class="project-open" href="/portfolio/spatial-index-lab/">Explore project →</a></div><div class="index-preview" aria-label="Spatial query architecture"><div><b>ID directory</b><br><small>Custom chained HashMap</small></div><div><b>Spatial index</b><br><small>RAII KD-tree + bounding boxes</small></div><div><b>25,935 checks</b><br><small>Correctness before performance</small></div></div></article>
-<article class="project-card"><div class="project-card-copy"><p class="eyebrow">03 / DISTRIBUTED SYSTEMS</p><h2><a href="/portfolio/kvstore/">KV Store</a></h2><p>A five-node replicated store that makes quorum behavior and partial-write outcomes explicit.</p><p class="project-tags">Java 17 · Spring Boot · Docker</p><p class="project-detail">Parallel replication, monotonic versions and failure-focused correctness checks.</p><a class="project-open" href="/portfolio/kvstore/">Explore project →</a></div><div class="kv-preview" aria-label="Five-node replication topology"><span>Leader</span><p>Parallel replication ↓</p><div>Follower 1 · Follower 2<br>Follower 3 · Follower 4</div><small>Configurable write and read quorums</small></div></article>
-<article class="project-card"><div class="project-card-copy"><p class="eyebrow">04 / EXPLAINABLE MACHINE LEARNING</p><h2><a href="/portfolio/cartlab/">CARTLab</a></h2><p>A personal R and Shiny workbench for implementing, inspecting and validating classification trees.</p><p class="project-tags">R 4.6 · Shiny · CART · Personal project</p><p class="project-detail">Mixed-type splits, validation-only selection, rpart comparison and exportable evidence.</p><a class="project-open" href="/portfolio/cartlab/">Explore project →</a></div><div class="metric-preview" aria-label="CARTLab recorded outcomes"><div><strong>32,561</strong><span>Adult training-file records</span></div><div><strong>85.61%</strong><span>Mean held-out accuracy</span></div><div><strong>41</strong><span>Core and Shiny checks</span></div></div></article>
-<article class="project-card"><div class="project-card-copy"><p class="eyebrow">05 / MACHINE LEARNING</p><h2><a href="/portfolio/house-price-prediction/">House Price Prediction</a></h2><p>A reproducible housing-price pipeline evaluated on unseen properties and a later-year holdout.</p><p class="project-tags">Python · pandas · scikit-learn</p><p class="project-detail">Baseline comparisons, feature ablation and honest generalization limits.</p><a class="project-open" href="/portfolio/house-price-prediction/">Explore project →</a></div><a class="project-preview" href="/portfolio/house-price-prediction/" aria-label="Open House Price Prediction"><img src="/house-model-comparison.png" alt="Recorded housing model comparison across validation methods"></a></article>
-</section><footer><p>Tianyu Ma · Gameplay · Software Systems · Data</p><a href="https://github.com/TianyuMa2001">github.com/TianyuMa2001 ↗</a></footer>
-</main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tianyu Ma, game systems and software</title>
+<meta name="description" content="Projects by Tianyu Ma: a procedural Unity game, a C++ spatial index, a replicated key-value store, and machine learning work in R and Python.">
+<link rel="canonical" href="https://tianyuma2001.github.io/">
+<meta property="og:title" content="Tianyu Ma, game systems and software">
+<meta property="og:description" content="Projects by Tianyu Ma: a procedural Unity game, a C++ spatial index, a replicated key-value store, and machine learning work in R and Python.">
+<meta property="og:url" content="https://tianyuma2001.github.io/">
+<meta property="og:image" content="https://tianyuma2001.github.io/gameplay-original-art.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<div class="field">
+<header class="wrap top">
+  <a class="name" href="/">Tianyu Ma</a>
+  <nav aria-label="Main">
+    <a href="/#work">Projects</a>
+    <a href="https://github.com/TianyuMa2001">GitHub</a>
+  </nav>
+</header>
+<main class="wrap hero" data-replay>
+  <div>
+    <h1>I build game systems, data structures and backend services.</h1>
+    <p class="intro">This is a level from <a href="/portfolio/projectmg/">ProjectMG</a>, a Unity game I made with three teammates. Pick a navigation mode to replay its run: get the key, then reach the exit.</p>
+    <div class="runs" role="group" aria-label="Replay a recorded run">
+      <button type="button" data-run="omniscient" aria-pressed="false" style="--n:59"><span>Omniscient</span><span class="bar"></span><span class="n">59</span></button>
+      <button type="button" data-run="efficient" aria-pressed="true" style="--n:73"><span>Efficient</span><span class="bar"></span><span class="n">73</span></button>
+      <button type="button" data-run="traversal" aria-pressed="false" style="--n:157"><span>Traversal</span><span class="bar"></span><span class="n">157</span></button>
+      <button type="button" data-run="fair" aria-pressed="false" style="--n:177"><span>Fair</span><span class="bar"></span><span class="n">177</span></button>
+    </div>
+    <p class="runs-note">Steps per run, one recorded run each. Omniscient sees the whole map. The other three navigate under fog. I wrote Traversal and Efficient.</p>
+  </div>
+  <figure class="replay">
+    <img src="/assets/map.png" width="1352" height="1320" alt="ProjectMG level on seed 5800: three grassy rooms joined by corridors, with the start on the right, the key at bottom left and the exit beside the starting room.">
+    <svg viewBox="0 0 1352 1320" aria-hidden="true">
+      <polyline class="trail"/>
+      <circle class="head" r="17" cx="1104" cy="831"/>
+      <text x="1130" y="775">Start</text>
+      <text x="862" y="982">Exit</text>
+      <text x="112" y="1262">Key</text>
+    </svg>
+  </figure>
+</main>
+</div>
+
+<section class="wrap work" id="work" aria-label="Other projects">
+  <article>
+    <figure class="kd">
+      <canvas tabindex="0" role="img" aria-label="400 points with the 10 nearest to the cursor highlighted. Move with the pointer or arrow keys."></canvas>
+      <figcaption>Move over the points. <span></span> Dark points were checked, pale ones were skipped.</figcaption>
+    </figure>
+    <div>
+      <h2><a href="/portfolio/spatial-index-lab/">SpatialIndexLab</a></h2>
+      <p>A KD-tree and hash map written from scratch, behind a command-line query tool. At 100,000 points, finding the 10 nearest is about 89 times faster than scanning everything.</p>
+      <p class="with">C++17, CMake</p>
+    </div>
+  </article>
+  <article>
+    <figure>
+      <div class="quorum">
+        <div class="nodes">
+          <div class="node"><b>Leader</b>running</div>
+          <button type="button" class="node" aria-pressed="true"><b>Node 2</b><span>running</span></button>
+          <button type="button" class="node" aria-pressed="true"><b>Node 3</b><span>running</span></button>
+          <button type="button" class="node" aria-pressed="false"><b>Node 4</b><span>stopped</span></button>
+          <button type="button" class="node" aria-pressed="false"><b>Node 5</b><span>stopped</span></button>
+        </div>
+        <label>Write quorum <input type="range" min="1" max="5" value="3"> <b class="w">3</b></label>
+        <output></output>
+      </div>
+      <figcaption>Click a follower to stop or start it.</figcaption>
+    </figure>
+    <div>
+      <h2><a href="/portfolio/kvstore/">KV Store</a></h2>
+      <p>A five-node replicated key-value store. When a write can’t reach enough nodes in time, the API says the outcome is unknown, because a replica may still apply it.</p>
+      <p class="with">Java 17, Spring Boot, Docker</p>
+    </div>
+  </article>
+  <article>
+    <figure><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Error in dollars for Ridge and gradient boosting on three validation splits. Gradient boosting is lower on random and unseen-property splits, and higher on the 2019 holdout."><line class="grid" x1="50" x2="530" y1="300" y2="300"/><text class="soft" x="42" y="305" text-anchor="end">$60k</text><line class="grid" x1="50" x2="530" y1="226" y2="226"/><text class="soft" x="42" y="231" text-anchor="end">$70k</text><line class="grid" x1="50" x2="530" y1="151" y2="151"/><text class="soft" x="42" y="156" text-anchor="end">$80k</text><line class="grid" x1="50" x2="530" y1="77" y2="77"/><text class="soft" x="42" y="82" text-anchor="end">$90k</text><polyline points="70,195.2 290,199.0 510,149.1" fill="none" stroke="var(--link)" stroke-width="4"/><circle cx="70" cy="195.2" r="7" fill="var(--link)"/><circle cx="290" cy="199.0" r="7" fill="var(--link)"/><circle cx="510" cy="149.1" r="7" fill="var(--link)"/><text class="strong" x="526" y="154">Ridge</text><text x="526" y="174">$80,313</text><polyline points="70,246.5 290,247.1 510,70.3" fill="none" stroke="var(--gold)" stroke-width="4"/><circle cx="70" cy="246.5" r="7" fill="var(--gold)"/><circle cx="290" cy="247.1" r="7" fill="var(--gold)"/><circle cx="510" cy="70.3" r="7" fill="var(--gold)"/><text class="strong" x="526" y="75">Boosting</text><text x="526" y="95">$90,923</text><text x="70" y="335" text-anchor="middle">Random split</text><text x="290" y="335" text-anchor="middle">Unseen homes</text><text x="510" y="335" text-anchor="middle">Later year</text></svg><figcaption>Average error in dollars. Lower is better.</figcaption></figure>
+    <div>
+      <h2><a href="/portfolio/house-price-prediction/">House Price Prediction</a></h2>
+      <p>Models for Cook County sale prices. Gradient boosting wins on a random split and loses to plain Ridge regression on a later year, so the test you choose decides the model you pick.</p>
+      <p class="with">Python, pandas, scikit-learn</p>
+    </div>
+  </article>
+  <article>
+    <figure><svg class="fig" viewBox="0 0 660 360" role="img" aria-label="Fitted Iris tree. Petal length at most 2.45 gives setosa. Otherwise petal width at most 1.75 gives versicolor, and wider gives virginica.">
+<path class="line" d="M250 70 L120 180 M250 70 L410 180 M410 180 L290 290 M410 180 L540 290"/>
+<g fill="var(--tint)" stroke="var(--ink)" stroke-width="2"><rect x="135" y="38" width="230" height="58"/><rect x="295" y="150" width="230" height="58"/></g>
+<g stroke="var(--plum)" stroke-width="2"><rect x="50" y="154" width="140" height="54" fill="var(--floor)"/><rect x="215" y="264" width="150" height="54" fill="var(--edge)"/><rect x="465" y="264" width="150" height="54" fill="var(--wall)"/></g>
+<g text-anchor="middle"><text class="strong" x="250" y="63">Petal length ≤ 2.45?</text><text class="soft" x="250" y="84">90 flowers</text><text class="strong" x="410" y="175">Petal width ≤ 1.75?</text><text class="soft" x="410" y="196">60 flowers</text>
+<text x="160" y="128">yes</text><text x="352" y="128">no</text><text x="325" y="240">yes</text><text x="502" y="240">no</text>
+<g style="--ink:var(--plum)"><text class="strong" x="120" y="177">setosa</text><text x="120" y="197">30</text><text class="strong" x="290" y="287">versicolor</text><text x="290" y="307">32</text><text class="strong" x="540" y="287">virginica</text><text x="540" y="307">28</text></g></g></svg><figcaption>The tree it fits to the Iris training data.</figcaption></figure>
+    <div>
+      <h2><a href="/portfolio/cartlab/">CARTLab</a></h2>
+      <p>Classification trees implemented from scratch in R, with a Shiny app to inspect them. Accuracy lands within 0.1 points of the standard rpart package on all three datasets I tried.</p>
+      <p class="with">R, Shiny</p>
+    </div>
+  </article>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Tianyu Ma</span>
+    <!-- Add an email address and résumé here:
+    <a href="mailto:you@example.com">you@example.com</a>
+    <a href="/resume.pdf">Résumé (PDF)</a> -->
+    <a href="https://github.com/TianyuMa2001">github.com/TianyuMa2001</a>
+  </div>
+</footer>
+</body>
+</html>
